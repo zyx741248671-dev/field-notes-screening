@@ -1,0 +1,47 @@
+name: Publish screening
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish.yml']
+
+permissions:
+  pages: write
+  id-token: write
+
+concurrency:
+  group: screening-publication
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Stage verified presentation files
+        env:
+          ORIGIN: ${{ secrets.SCREENING_ORIGIN }}
+        run: |
+          mkdir public
+          cd public
+          for file in index.html notebook.ttf crowd.jpg flight.jpg poem.jpg clip.mp4; do
+            curl --retry 3 --max-time 90 --fail --silent --show-error --location "$ORIGIN/$file" --output "$file"
+          done
+          # Remove the source host's appended challenge script before checking the original bytes.
+          perl -0777 -i -pe 's!<script>\(function\(\)\{function c\(\).*?</script>(?=</body></html>)!!gs' index.html
+          sha256sum --check <<'HASHES'
+          15f316e900d12e06af109163cb504d7400791118f74161978f7b30909e90f9c2  clip.mp4
+          e77aaadf14e0872f9d7315fe60facc3720aa13e51f68e80adfd6cb7ba6ee5986  crowd.jpg
+          2a3506687e64f61db377dc5d4134b91565a48fc150bfa6b14d26a27ac2f4e2d2  flight.jpg
+          e8536a8f8cb085c1f5b82a705a95b8e4effc8df4a469346c09aa9c55ab5b3ac4  index.html
+          e5bf2c3f24ef2327c6f136d8f73e2f9dfdf44896fdbeb35a9515f44777bb91bc  notebook.ttf
+          3c05d2f1bd16fba5874b7f5435cb3498fafe7812ac17cf35c35d3e7de1953924  poem.jpg
+          HASHES
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+          retention-days: 1
+      - name: Publish
+        id: deploy
+        uses: actions/deploy-pages@v4
