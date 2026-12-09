@@ -25,19 +25,51 @@ jobs:
         run: |
           mkdir public
           cd public
-          for file in index.html notebook.ttf crowd.jpg flight.jpg poem.jpg clip.mp4; do
-            curl --retry 3 --max-time 90 --fail --silent --show-error --location "$ORIGIN/$file" --output "$file"
-          done
-          # Remove the source host's appended challenge script before checking the original bytes.
-          perl -0777 -i -pe 's!<script>\(function\(\)\{function c\(\).*?</script>(?=</body></html>)!!gs' index.html
-          sha256sum --check <<'HASHES'
+          mkdir -p frames-v2
+          cat > "$RUNNER_TEMP/screening-sha256" <<'HASHES'
           15f316e900d12e06af109163cb504d7400791118f74161978f7b30909e90f9c2  clip.mp4
           e77aaadf14e0872f9d7315fe60facc3720aa13e51f68e80adfd6cb7ba6ee5986  crowd.jpg
           2a3506687e64f61db377dc5d4134b91565a48fc150bfa6b14d26a27ac2f4e2d2  flight.jpg
-          e8536a8f8cb085c1f5b82a705a95b8e4effc8df4a469346c09aa9c55ab5b3ac4  index.html
+          676771963004931dbd6156f96bbf730a2e2fb6fcb7d0fa0197d85fe5c7dbf754  frames-v2/01.jpg
+          21ba034430c0312c3e5774fc798b2b20146ec59c224f7988e7a9a84e0c52396a  frames-v2/02.jpg
+          ce40cd07365683f1be321b05f400b1d3e7490f4269517d69b81c3c0f6276ecfb  frames-v2/03.jpg
+          43192e67cadbc83e592a9215f6b406faed28ec754c87d19c738e47288298f9ea  frames-v2/04.jpg
+          35eb43e3fb7c8150a86d7abab45bcc88ebdced1ca2f8089a13d1d8e18dd277e7  frames-v2/05.jpg
+          32f9d7c42846fa93a046d95dcf6cbadbbffaabec3bb34d382da0e8356f77d3b2  frames-v2/06.jpg
+          7a1644fe9ecc3055de4c530a16e4d8102168f63df6141a3fa2210a5d3d483b2d  frames-v2/07.jpg
+          56d038a073c30a39ade24e0712be12a08a6a17da1450f0bfd298954f2e584415  frames-v2/08.jpg
+          638a5b86057fa94668da357a499216a9ed7db93e13ddca79de0654a6984aa99f  frames-v2/09.jpg
+          ed2e2642910018148026b060caaad866c3a6f9708c0952e725291ab3d5bf4468  frames-v2/10.jpg
+          817e328de11e58c0566b58bcb80d81e887b4f51a52d4eeec6592e2e5bc928534  frames-v2/11.jpg
+          1cd7b3929c9988557058fc16be1900dcbc3ab9050e3be94c7e64877e136d719d  frames-v2/12.jpg
+          bcd379451d4c5572179d252333a5ed703f6efd51003351a32b12240a87ff1a99  frames-v2/13.jpg
+          158b0a7301705fd87dd25b6867521299fea902b8ffaffca3572d3e544011c96b  frames-v2/14.jpg
+          18e5e917d759ac80e7e8c52eb7242988058b7fdaf0977c2d34e1ffae8afa1751  frames-v2/15.jpg
+          95283e043d90bbae7ae56a5e0f74a5e54452d856941450807e6d5816294516c4  frames-v2/16.jpg
+          bafb5254c246987781b8b9343b7eda384dfd3737a9366ab9e77f1e51be7135f2  frames-v2/17.jpg
+          db03e6bde0dd9e164b00a808526eb1cb89516544a4e9af4341aaa97ba34569ee  frames-v2/18.jpg
+          7369f16f1f4aff8e40aff58c72cbfcfbdba5ff3ae16ac9d94a20d56670561c00  frames-v2/19.jpg
+          be13bf1c82bb0c43d0cef9beccaff59207f949181ec5623bf2d0f8ac151e38a3  frames-v2/20.jpg
+          ae19319606990acbc4c74e0ef8d0c0467af63c23cc17eec421a2b8cca3576ba4  frames-v2/21.jpg
+          070f92b844d3388cc0807cc398059c38acf37f95de26a733d86ccc05e790d8d5  frames-v2/22.jpg
+          bb012249a647f752b14acfe968f48f3a2d384f86229f20a90bed6039738aae1a  frames-v2/23.jpg
+          2e644a26035729eef5077245931d9e525d2547195e68c2f456d424d8911ffa82  frames-v2/24.jpg
+          31267bab85704e9b52c9831ef602b3447cd0acde79e15b9eeb5ef8a8b8e0d11b  frames-v2/25.jpg
+          f63aba1faa68dd990dcaf56b6a75093c9d4e0e30f8cbb28f0c0c2a46bcedadbf  frames-v2/26.jpg
+          68b6768e48dd5822053fac140ef9a1b28fb3ac3a52522de5d3897c88ef3bb3d0  frames-v2/27.jpg
+          b9e2792e4f527a39085aaa082af456b8b2245929ed92baaa9b628282bb426b8d  frames-v2/28.jpg
+          99a554bfb9fede841c6cef9f0f788f48d9dd8298ed4b5b796986fa5c0add7171  frames-v2/29.jpg
+          c4c0413a9126f91f3d0e6558a075729bec34f6d8803d9826e5304960e62f324e  index.html
+          963c041a059bd1cdabea6993eb7f2df886a7b4fcc5e032fe7ff70522f4d1726d  notebook-v2.woff2
           e5bf2c3f24ef2327c6f136d8f73e2f9dfdf44896fdbeb35a9515f44777bb91bc  notebook.ttf
           3c05d2f1bd16fba5874b7f5435cb3498fafe7812ac17cf35c35d3e7de1953924  poem.jpg
+          6ec229c8224cae635bbbcadea14e504854602e05d0d88de45d1b1102e5643157  read.html
+          cdb78d68f7836b8d569fb8e59dfee338b9669c75b100b4061b93b9064295d95f  screen-v2.js
           HASHES
+          awk '{print $2}' "$RUNNER_TEMP/screening-sha256" | xargs -P 5 -I '{}' bash -ec 'curl --retry 3 --max-time 90 --fail --silent --show-error --location "$ORIGIN/$1" --output "$1"' _ '{}'
+          # Strip the source host's injected challenge from HTML before verifying the release bytes.
+          perl -0777 -i -pe 's!<script>\(function\(\)\{function c\(\).*?</script>(?=</body></html>)!!gs' index.html read.html
+          sha256sum --check "$RUNNER_TEMP/screening-sha256"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public
