@@ -25,7 +25,7 @@ jobs:
         run: |
           mkdir public
           cd public
-          mkdir -p frames-v2 frames-v3
+          mkdir -p frames-v2 frames-v3 frames-v4
           cat > "$RUNNER_TEMP/screening-sha256" <<'HASHES'
           15f316e900d12e06af109163cb504d7400791118f74161978f7b30909e90f9c2  clip.mp4
           e77aaadf14e0872f9d7315fe60facc3720aa13e51f68e80adfd6cb7ba6ee5986  crowd.jpg
@@ -104,15 +104,34 @@ jobs:
           551f29bddfbd1f5695ddd5868602a99dc8596a736d08bed0cb464032e57b802a  frames-v3/42.jpg
           e965f1b3c914c55933fb071ee2228ed28771fbb8f4d065cb1e0254d84ea83db4  frames-v3/43.jpg
           f1f2327fae8582b2e9b47826a99b22278fddcbb773ec8b90e3dd10029b0654df  frames-v3/44.jpg
+          84e7196ae805a6da557eeeec3e220ad6fc6e0b046bbc9a4d6da8302184eaa842  frames-v4/09.jpg
+          17c2fee65fb3c47bae37b0448b4366b47e69354510b34b146ec2481af3a9fce8  frames-v4/10.jpg
+          712ab48190ae4d50ffa802ea761e5ec7aab9d8343c514e0b1c2f08d38f6c4ec9  frames-v4/13.jpg
+          fc6ce1a51cab3225195bb2aa237139b62f288c969f54526036a77a7d94070f1b  frames-v4/14.jpg
+          0f8123d8bb8be3cfd318c5194b6bb61e968ef643490a25efab3b1e4799470194  frames-v4/15.jpg
+          65b514413a39e37e9b1a92020deaf5efdf5e817b18e6e4d6616d7d298a4e7950  frames-v4/17.jpg
+          c028d204bc3129718e2ec84a1a36fd569fb3d57aaeff17400aeb49d7e9da4c13  frames-v4/19.jpg
+          5cb4349db4fe9b7994816c060c4978da161baf180356a103f1e87f02fa3c6387  frames-v4/20.jpg
+          6ef0e11bd22495881b22114ce169eeb844316a0851d421f71f10c71fff9c456e  frames-v4/26.jpg
+          2bef9773bfb1d72b48b7c14ae29efac05e48e4510735119e2a68f658b789d75f  frames-v4/29.jpg
+          97e91e594ec57286c697de8df84aeb1246d803727adb47c3ed9d712bddcbe258  frames-v4/30.jpg
+          d54bd5a60a36d1947a1706cdd2a4831e245f569be605f47c9cbb18051e07987f  frames-v4/31.jpg
+          cdb2ab6a38ccd960f53737b59c68b4624d0d08302ad89fc8a67460d645f791a3  frames-v4/33.jpg
+          2d3ced7bd4ee9172cccd73505394938b200557077da0845a5279c75d8adc9caa  frames-v4/40.jpg
+          9c61f5d44db6af2bb442ff95c5f68026def560f522e6a0962cb67bf61dfd809c  frames-v4/41.jpg
+          6a41384992834c1b5f54c48b95f132dad26dc2c3085d2ec3a55e4ae319239ca2  frames-v4/42.jpg
+          d83c45d9e94ccb003a216df5f5f4943d9044a35ff4fcb613f236de5e9775c16b  frames-v4/43.jpg
           60a8fc870cd80509404111725185debb46d08707b2c78fa8c09919738d4dcdb4  game-v3.jpg
-          411b7a3210e3c00c4fa76f89ac8586fbd5531c8462f3167112b02c0af4d5bf94  index.html
+          5e4c424bcedd8ebf6811420eced232b0c1dedcd64f35b8d5eb8bba8d50097c4c  index.html
           cc93cd999cbb4646a5c82640f36ecfa218f1a0ede87e7a27292f1519faac6bda  ink-v3.js
+          77db88e3bf40380d9f3741009e7e7c1801f2eed5835a5d5db363aac45705fdcb  ink-v4.js
           963c041a059bd1cdabea6993eb7f2df886a7b4fcc5e032fe7ff70522f4d1726d  notebook-v2.woff2
           e5bf2c3f24ef2327c6f136d8f73e2f9dfdf44896fdbeb35a9515f44777bb91bc  notebook.ttf
           3c05d2f1bd16fba5874b7f5435cb3498fafe7812ac17cf35c35d3e7de1953924  poem.jpg
-          5e3f97de80c34a47de64adc992d99fa754f3beab75c2c0362627c6f0a0f7ebf2  read.html
+          cb5ea516d5c053dc94555088f83361c08487240b131c4ae6dc99164cdc5b4ef2  read.html
           cdb78d68f7836b8d569fb8e59dfee338b9669c75b100b4061b93b9064295d95f  screen-v2.js
           ea091b84a71757adae66b363095d345428f5a37520e689633af2d400dc5daa38  screen-v3.js
+          6164c8d42829341dadb91556a1293ee7c17d615c138c4db61533629e7d8285f6  screen-v4.js
           HASHES
           awk '{print $2}' "$RUNNER_TEMP/screening-sha256" | xargs -P 5 -I '{}' bash -ec 'curl --retry 3 --max-time 90 --fail --silent --show-error --location "$ORIGIN/$1" --output "$1"' _ '{}'
           # Strip the source host's injected challenge from HTML before verifying the release bytes.
