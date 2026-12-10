@@ -25,10 +25,11 @@ jobs:
         run: |
           mkdir public
           cd public
-          mkdir -p frames-v2
+          mkdir -p frames-v2 frames-v3
           cat > "$RUNNER_TEMP/screening-sha256" <<'HASHES'
           15f316e900d12e06af109163cb504d7400791118f74161978f7b30909e90f9c2  clip.mp4
           e77aaadf14e0872f9d7315fe60facc3720aa13e51f68e80adfd6cb7ba6ee5986  crowd.jpg
+          8a67652808e0e6db9ee1997294361b59b71828298ac2430bce61b348e08a9851  film-v3.jpg
           2a3506687e64f61db377dc5d4134b91565a48fc150bfa6b14d26a27ac2f4e2d2  flight.jpg
           676771963004931dbd6156f96bbf730a2e2fb6fcb7d0fa0197d85fe5c7dbf754  frames-v2/01.jpg
           21ba034430c0312c3e5774fc798b2b20146ec59c224f7988e7a9a84e0c52396a  frames-v2/02.jpg
@@ -59,12 +60,59 @@ jobs:
           68b6768e48dd5822053fac140ef9a1b28fb3ac3a52522de5d3897c88ef3bb3d0  frames-v2/27.jpg
           b9e2792e4f527a39085aaa082af456b8b2245929ed92baaa9b628282bb426b8d  frames-v2/28.jpg
           99a554bfb9fede841c6cef9f0f788f48d9dd8298ed4b5b796986fa5c0add7171  frames-v2/29.jpg
-          c4c0413a9126f91f3d0e6558a075729bec34f6d8803d9826e5304960e62f324e  index.html
+          82c45df6c52e71aa5c19d1338aa7e96fc22d6ae14f6ea8aee3a765a6481730fa  frames-v3/01.jpg
+          67684e148cdd3c393c41515fd5cbc2fdd53112cfaadb88ed8dca000faf848247  frames-v3/02.jpg
+          b6bbdb97f4e98679c6ee8829751a2de065a81ac99070c5224a71b39c9de13264  frames-v3/03.jpg
+          d661aeaa46915f6343dbcdc6aeffe2e92c41bf264c946f710a8a306ddbc20172  frames-v3/04.jpg
+          c9d73b00c444ca7665efcc872b85352533b30bd8584e135989f1f2ff11047b7e  frames-v3/05.jpg
+          9d751a33c8c245b45a4e054e6aae50140218d41d459b1e3a43ce7a29fde9a20c  frames-v3/06.jpg
+          8bdd7f05ddff58d488bb41aedcddb2d3da51a9cddd879a1b0dda57d707b77f40  frames-v3/07.jpg
+          5e8969b19609e2c3eaa21328437dd5783416a70735e7f4975ee820c801424934  frames-v3/08.jpg
+          2362d2d5fa42633c38be666b7ca2f4b0bdeb0c0766bf5d4638c84f9ae402c7a1  frames-v3/09.jpg
+          dcab38665f5fd7da7d0b194d6091631ba4003c0dcb52583a1e2c17d8259169b5  frames-v3/10.jpg
+          d661aeaa46915f6343dbcdc6aeffe2e92c41bf264c946f710a8a306ddbc20172  frames-v3/11.jpg
+          c960f762c05d9b724256672d01d35ef8555f1f0eeae0d6baa4f37b6604094c6c  frames-v3/12.jpg
+          e6506098c33088f92fc8352f21836ff5f41baba5c43a190282b7fd7789f2c31c  frames-v3/13.jpg
+          c946a83f98ba95c19b2713f4d8676371d3b85a099a47f7c85b3e92272d3dd696  frames-v3/14.jpg
+          dc7f61fbc4ec76003c00fb6ae1547820cf3d0551bbceb927dde84d076989eeb4  frames-v3/15.jpg
+          781dfc380a07a1dd12cccf32076df0d34e78e74fdfc601fd797d8b687f20b02e  frames-v3/16.jpg
+          d5fb6bad2b8088fe0ad4bd67712cd53864e8f17b9272e615b5814101b6ed6e68  frames-v3/17.jpg
+          388566a5d54193f873f1f4ecbece67bcad726208b8e93e8c9d2fcfd543752010  frames-v3/18.jpg
+          ef49b3eab70de159c8be9e35da8cdadc93bd11b76f780aa63d41285f8f94d666  frames-v3/19.jpg
+          d5c97522ddde27c9848e976ae86f48933d1de0027836b0a6f37a39e85e487b67  frames-v3/20.jpg
+          669781d07d881faaa55767d8d3dbe36c3cf45076671a74362442f43bf874230b  frames-v3/21.jpg
+          6b41b3d0883c79e7afc2b92c16de3bff7a081f80054646a79fc9fe8a942fc97b  frames-v3/22.jpg
+          fa36b2633afcde48752c7894a074379bb10a88e83b6b35786e9c5d3efcc3d255  frames-v3/23.jpg
+          d31a8429b915b8e71121bac3da37d864447f95f91ffa6276d5ea2fd0a587b778  frames-v3/24.jpg
+          eaa750d98d25dd453cfe2c65bedd4b922954de6916f6b09b562b0bdd4575ec32  frames-v3/25.jpg
+          69b258a5792dba45bd3021aa8915986f778006d89fa97ec84de5d70e2960abc0  frames-v3/26.jpg
+          7f25f0d55323c982cd46d1d6f7c17b761ef94363ddfc13acc60512903824cd41  frames-v3/27.jpg
+          5082f2c548eb5b59669161cbd37372d0acf91e0d76cc1064285757b16a8e2aed  frames-v3/28.jpg
+          a17c9efc1c9bcb10b01c43701c1a07c031879eb043c3693a896fcf48c9cd6f58  frames-v3/29.jpg
+          66d30e98073003f282009944a57bf45caa6c14a28a58536948e236d2b5b45187  frames-v3/30.jpg
+          d4df67a46db0ebb2ec9d0d4171c9b89640d57e0b69c9ae5d1905952fafa6f290  frames-v3/31.jpg
+          7f5ff5ce3e09ce303111cb32ed0afed774aa49612a6815368763a0cc10a506de  frames-v3/32.jpg
+          3508002c3c7c6a449084a7e0367757a56eb102de616671b6418d55371b58bda8  frames-v3/33.jpg
+          5f011a6827a4951faf21757b6778751ecfa4bfc4a1f950b5c587791b7204f707  frames-v3/34.jpg
+          d1fe7c7a62a0ad0c0563ac235351a1cc5273335101e84a0929edfdbecbb5bb08  frames-v3/35.jpg
+          b3f39d52fdc679a166716536055aa0c9a91d1d62c69aa918374fa112739c2c82  frames-v3/36.jpg
+          07c24435a357a8de8b265c5fd76c703e8865c8e7d64d456707f4632d74b6c8c7  frames-v3/37.jpg
+          7b0b840d6df613e4823b5aa4121d8f5b6942e6417bde5cddbb3c8dcc3f72c755  frames-v3/38.jpg
+          330235490a48b8c9f3b769739abb17adeeb59699de70dc0de92ec138e86e2cb6  frames-v3/39.jpg
+          31ae120e4a19c9325618dbe2f12893d5114e7a573371d1a24549e493e7993bc1  frames-v3/40.jpg
+          710454173b495e87ad3a14fec3c58a8e2509b5d81bb79692b10d3229a2b75e27  frames-v3/41.jpg
+          551f29bddfbd1f5695ddd5868602a99dc8596a736d08bed0cb464032e57b802a  frames-v3/42.jpg
+          e965f1b3c914c55933fb071ee2228ed28771fbb8f4d065cb1e0254d84ea83db4  frames-v3/43.jpg
+          f1f2327fae8582b2e9b47826a99b22278fddcbb773ec8b90e3dd10029b0654df  frames-v3/44.jpg
+          60a8fc870cd80509404111725185debb46d08707b2c78fa8c09919738d4dcdb4  game-v3.jpg
+          411b7a3210e3c00c4fa76f89ac8586fbd5531c8462f3167112b02c0af4d5bf94  index.html
+          cc93cd999cbb4646a5c82640f36ecfa218f1a0ede87e7a27292f1519faac6bda  ink-v3.js
           963c041a059bd1cdabea6993eb7f2df886a7b4fcc5e032fe7ff70522f4d1726d  notebook-v2.woff2
           e5bf2c3f24ef2327c6f136d8f73e2f9dfdf44896fdbeb35a9515f44777bb91bc  notebook.ttf
           3c05d2f1bd16fba5874b7f5435cb3498fafe7812ac17cf35c35d3e7de1953924  poem.jpg
-          6ec229c8224cae635bbbcadea14e504854602e05d0d88de45d1b1102e5643157  read.html
+          5e3f97de80c34a47de64adc992d99fa754f3beab75c2c0362627c6f0a0f7ebf2  read.html
           cdb78d68f7836b8d569fb8e59dfee338b9669c75b100b4061b93b9064295d95f  screen-v2.js
+          ea091b84a71757adae66b363095d345428f5a37520e689633af2d400dc5daa38  screen-v3.js
           HASHES
           awk '{print $2}' "$RUNNER_TEMP/screening-sha256" | xargs -P 5 -I '{}' bash -ec 'curl --retry 3 --max-time 90 --fail --silent --show-error --location "$ORIGIN/$1" --output "$1"' _ '{}'
           # Strip the source host's injected challenge from HTML before verifying the release bytes.
