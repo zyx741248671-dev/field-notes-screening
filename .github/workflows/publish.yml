@@ -25,7 +25,7 @@ jobs:
         run: |
           mkdir public
           cd public
-          mkdir -p frames-v2 frames-v3 frames-v4
+          mkdir -p frames-v2 frames-v3 frames-v4 frames-v5
           cat > "$RUNNER_TEMP/screening-sha256" <<'HASHES'
           15f316e900d12e06af109163cb504d7400791118f74161978f7b30909e90f9c2  clip.mp4
           e77aaadf14e0872f9d7315fe60facc3720aa13e51f68e80adfd6cb7ba6ee5986  crowd.jpg
@@ -121,17 +121,21 @@ jobs:
           9c61f5d44db6af2bb442ff95c5f68026def560f522e6a0962cb67bf61dfd809c  frames-v4/41.jpg
           6a41384992834c1b5f54c48b95f132dad26dc2c3085d2ec3a55e4ae319239ca2  frames-v4/42.jpg
           d83c45d9e94ccb003a216df5f5f4943d9044a35ff4fcb613f236de5e9775c16b  frames-v4/43.jpg
+          0acf836edd419f471b1366844ec4b2fe84dd7f9a2b04be6fee1b9202d029caab  frames-v5/14.jpg
+          2d2c1e821d123ab8a8675d2bcbd51a780aab4a488a8f66176c0179413c9fa86f  frames-v5/38.jpg
           60a8fc870cd80509404111725185debb46d08707b2c78fa8c09919738d4dcdb4  game-v3.jpg
-          5e4c424bcedd8ebf6811420eced232b0c1dedcd64f35b8d5eb8bba8d50097c4c  index.html
+          ee59cea88ef63795101b942cd3e36fccf487cc742dca12b021f37e944bdf6ec8  index.html
           cc93cd999cbb4646a5c82640f36ecfa218f1a0ede87e7a27292f1519faac6bda  ink-v3.js
           77db88e3bf40380d9f3741009e7e7c1801f2eed5835a5d5db363aac45705fdcb  ink-v4.js
+          7aca56bf754bb2d6a1c107849e54348d0af24f896a6ab1acf52db80775d12a39  ink-v5.js
           963c041a059bd1cdabea6993eb7f2df886a7b4fcc5e032fe7ff70522f4d1726d  notebook-v2.woff2
           e5bf2c3f24ef2327c6f136d8f73e2f9dfdf44896fdbeb35a9515f44777bb91bc  notebook.ttf
           3c05d2f1bd16fba5874b7f5435cb3498fafe7812ac17cf35c35d3e7de1953924  poem.jpg
-          cb5ea516d5c053dc94555088f83361c08487240b131c4ae6dc99164cdc5b4ef2  read.html
+          4a1c44afb54eef81f9c6a7912276684d29aef968ecda884b3cf4ee9f68b7158c  read.html
           cdb78d68f7836b8d569fb8e59dfee338b9669c75b100b4061b93b9064295d95f  screen-v2.js
           ea091b84a71757adae66b363095d345428f5a37520e689633af2d400dc5daa38  screen-v3.js
           6164c8d42829341dadb91556a1293ee7c17d615c138c4db61533629e7d8285f6  screen-v4.js
+          11a1adf17c970bb579c61665d48ed09822629b4a0ce4ee2efac733fb72c14520  screen-v5.js
           HASHES
           awk '{print $2}' "$RUNNER_TEMP/screening-sha256" | xargs -P 5 -I '{}' bash -ec 'curl --retry 3 --max-time 90 --fail --silent --show-error --location "$ORIGIN/$1" --output "$1"' _ '{}'
           # Strip the source host's injected challenge from HTML before verifying the release bytes.
