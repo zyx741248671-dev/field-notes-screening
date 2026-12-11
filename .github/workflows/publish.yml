@@ -141,6 +141,65 @@ jobs:
           # Strip the source host's injected challenge from HTML before verifying the release bytes.
           perl -0777 -i -pe 's!<script>\(function\(\)\{function c\(\).*?</script>(?=</body></html>)!!gs' index.html read.html
           sha256sum --check "$RUNNER_TEMP/screening-sha256"
+          zip -q -6 offline.zip -@ <<'FILES'
+          index.html
+          read.html
+          screen-v5.js
+          ink-v5.js
+          game-v3.jpg
+          film-v3.jpg
+          clip.mp4
+          crowd.jpg
+          flight.jpg
+          frames-v3/01.jpg
+          frames-v3/02.jpg
+          frames-v3/03.jpg
+          frames-v3/04.jpg
+          frames-v3/05.jpg
+          frames-v3/06.jpg
+          frames-v3/07.jpg
+          frames-v3/08.jpg
+          frames-v4/09.jpg
+          frames-v4/10.jpg
+          frames-v3/12.jpg
+          frames-v4/13.jpg
+          frames-v5/14.jpg
+          frames-v4/14.jpg
+          frames-v4/15.jpg
+          frames-v3/16.jpg
+          frames-v4/17.jpg
+          frames-v3/18.jpg
+          frames-v4/19.jpg
+          frames-v4/20.jpg
+          frames-v3/20.jpg
+          frames-v3/21.jpg
+          frames-v3/22.jpg
+          frames-v3/23.jpg
+          frames-v3/24.jpg
+          frames-v4/26.jpg
+          frames-v3/26.jpg
+          frames-v3/27.jpg
+          frames-v4/29.jpg
+          frames-v4/30.jpg
+          frames-v4/31.jpg
+          frames-v3/30.jpg
+          frames-v4/33.jpg
+          frames-v3/32.jpg
+          frames-v3/33.jpg
+          frames-v3/34.jpg
+          frames-v5/38.jpg
+          frames-v3/35.jpg
+          frames-v3/36.jpg
+          frames-v3/37.jpg
+          frames-v4/40.jpg
+          frames-v4/41.jpg
+          frames-v4/42.jpg
+          frames-v4/43.jpg
+          frames-v3/42.jpg
+          frames-v3/43.jpg
+          frames-v3/44.jpg
+          FILES
+          unzip -tq offline.zip
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public
